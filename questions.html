@@ -1,0 +1,43 @@
+---
+layout: default
+title: Questions
+permalink: /questions/
+---
+
+<header class="page-heading">
+  <p class="eyebrow">The archive</p>
+  <h1>Questions &amp; explanations</h1>
+  <p class="page-intro">Each entry begins with something worth understanding. Some are resolved; others are still being investigated.</p>
+</header>
+
+<div class="archive-tools">
+  <label class="search-box" for="question-search">
+    <span aria-hidden="true">⌕</span>
+    <input id="question-search" type="search" placeholder="Search questions, topics, or keywords…" autocomplete="off">
+  </label>
+  <div class="filter-row" aria-label="Filter by status">
+    <button class="filter-button is-active" type="button" data-status-filter="all">All</button>
+    <button class="filter-button" type="button" data-status-filter="resolved">Resolved</button>
+    <button class="filter-button" type="button" data-status-filter="investigating">Investigating</button>
+    <button class="filter-button" type="button" data-status-filter="open">Open</button>
+    <button class="filter-button" type="button" data-status-filter="revisited">Revisited</button>
+  </div>
+</div>
+
+{% assign sorted_questions = site.questions | sort: "date" | reverse %}
+{% if sorted_questions.size > 0 %}
+  <div class="question-grid archive-grid" id="question-list">
+    {% for question in sorted_questions %}
+      {% include question-card.html question=question %}
+    {% endfor %}
+  </div>
+  <p class="no-results" id="no-results" hidden>No questions match that search. Try another term.</p>
+{% else %}
+  <div class="empty-state archive-empty">
+    <span class="empty-mark" aria-hidden="true">∴</span>
+    <h3>A blank page is a good place to begin.</h3>
+    <p>There are no entries yet. Questions and explanations will appear here as the collection grows.</p>
+  </div>
+{% endif %}
+
+<script src="{{ '/assets/js/archive.js' | relative_url }}" defer></script>
