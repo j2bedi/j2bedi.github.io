@@ -1,9 +1,8 @@
-
 ---
 title: "Why does a liquid cylinder break into droplets?"
 date: 2026-12-16
 category: "Fluid dynamics"
-status: "resolved", "investigating", "open", "revisisted"
+status: "investigating"
 summary: "Understanding how surface tension destabilizes a cylindrical liquid column."
 tags:
   - surface tension
