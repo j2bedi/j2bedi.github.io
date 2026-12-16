@@ -1,0 +1,46 @@
+---
+layout: default
+title: Home
+---
+
+<section class="hero">
+  <p class="eyebrow">A personal collection of resolved questions</p>
+  <h1>Understanding is worth <em>keeping.</em></h1>
+  <p class="hero-copy">A place for the physics questions that refuse to leave you alone — and the explanations that finally make them click.</p>
+  <div class="hero-actions">
+    <a class="button button-primary" href="{{ '/questions/' | relative_url }}">Explore the notebook <span aria-hidden="true">→</span></a>
+    <a class="text-link" href="{{ '/about/' | relative_url }}">About this project</a>
+  </div>
+  <div class="hero-rule" aria-hidden="true"><span></span><span></span><span></span></div>
+  <p class="hero-note">Built slowly. Checked carefully. Revisited whenever necessary.</p>
+</section>
+
+<section class="section-block">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">The collection</p>
+      <h2>Questions worth returning to</h2>
+    </div>
+    <a class="text-link" href="{{ '/questions/' | relative_url }}">All questions <span aria-hidden="true">→</span></a>
+  </div>
+
+  {% assign sorted_questions = site.questions | sort: "date" | reverse %}
+  {% if sorted_questions.size > 0 %}
+    <div class="question-grid">
+      {% for question in sorted_questions limit: 4 %}
+        {% include question-card.html question=question %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <span class="empty-mark" aria-hidden="true">∴</span>
+      <h3>Your first explanation starts here.</h3>
+      <p>The first entries will appear here as the collection grows.</p>
+    </div>
+  {% endif %}
+</section>
+
+<section class="closing-note">
+  <p class="eyebrow">A note to future you</p>
+  <p class="closing-quote">“The point isn't to remember every answer. It's to leave yourself a clear path back to understanding it.”</p>
+</section>

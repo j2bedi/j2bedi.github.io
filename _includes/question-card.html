@@ -1,0 +1,14 @@
+{% assign q = include.question %}
+{% assign status = q.status | default: "open" | downcase %}
+<a class="question-card" href="{{ q.url | relative_url }}" data-status="{{ status }}" data-search="{{ q.title | escape }} {{ q.summary | escape }} {{ q.category | escape }} {{ q.content | strip_html | escape }} {% for tag in q.tags %}{{ tag | escape }} {% endfor %}">
+  <div class="card-topline">
+    <span class="category-label">{{ q.category | default: "Uncategorized" | escape }}</span>
+    <span class="status-dot status-dot-{{ status }}" aria-label="{{ status }}"></span>
+  </div>
+  <h3>{{ q.title | escape }}</h3>
+  {% if q.summary %}<p>{{ q.summary | escape }}</p>{% else %}<p class="muted-copy">Open this entry to explore the question and its explanation.</p>{% endif %}
+  <div class="card-bottom">
+    <span>{% if status == "resolved" %}Resolved{% elsif status == "investigating" %}Investigating{% elsif status == "revisited" %}Revisited{% else %}Open question{% endif %}</span>
+    <span class="card-arrow" aria-hidden="true">↗</span>
+  </div>
+</a>
