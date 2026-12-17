@@ -6,7 +6,7 @@
     <span class="status-dot status-dot-{{ status }}" aria-label="{{ status }}"></span>
   </div>
   <h3>{{ q.title | escape }}</h3>
-  {% if q.summary %}<p>{{ q.summary | escape }}</p>{% else %}<p class="muted-copy">Open this entry to explore the question and its explanation.</p>{% endif %}
+  {% if q.summary %}<p>{{ q.summary | escape }}</p>{% else %}<p class="muted-copy">No summary yet. Open it and see.</p>{% endif %}
   <div class="card-bottom">
     <span>{% if status == "resolved" %}Resolved{% elsif status == "investigating" %}Investigating{% elsif status == "revisited" %}Revisited{% else %}Open question{% endif %}</span>
     <span class="card-arrow" aria-hidden="true">↗</span>
