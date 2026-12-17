@@ -5,6 +5,21 @@ baseurl: ""
 markdown: kramdown
 permalink: pretty
 
+kramdown:
+  auto_ids: true
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+
+author:
+  name: "Jaskirat Bedi"
+
+feed:
+  collections:
+    questions:
+      path: "/feed.xml"
+
 collections:
   questions:
     output: true

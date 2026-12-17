@@ -5,17 +5,18 @@ layout: default
 <header class="article-heading">
   <a class="back-link" href="{{ '/questions/' | relative_url }}"><span aria-hidden="true">←</span> All questions</a>
   <div class="article-meta">
-    <span class="category-label">{{ page.category | default: "Uncategorized" | escape }}</span>
-    <span class="status-pill status-{{ status }}">
+    <a class="category-label category-link" href="{{ '/questions/' | relative_url }}?q={{ page.category | default: "Uncategorized" | url_encode }}">{{ page.category | default: "Uncategorized" | escape }}</a>
+    <a class="status-pill status-{{ status }}" href="{{ '/questions/' | relative_url }}?status={{ status }}">
       {% if status == "resolved" %}Resolved{% elsif status == "investigating" %}Investigating{% elsif status == "revisited" %}Revisited{% else %}Open{% endif %}
-    </span>
+    </a>
     {% if page.date %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% endif %}
+    {% if page.updated and page.updated != page.date %}<span class="updated-note">Updated <time datetime="{{ page.updated | date_to_xmlschema }}">{{ page.updated | date: "%B %-d, %Y" }}</time></span>{% endif %}
   </div>
   <h1>{{ page.title | escape }}</h1>
   {% if page.summary %}<p class="article-summary">{{ page.summary | escape }}</p>{% endif %}
   {% if page.tags and page.tags.size > 0 %}
     <div class="tag-list" aria-label="Topics">
-      {% for tag in page.tags %}<span class="tag">{{ tag | escape }}</span>{% endfor %}
+      {% for tag in page.tags %}{% if tag != "" %}<a class="tag" href="{{ '/questions/' | relative_url }}?q={{ tag | url_encode }}">{{ tag | escape }}</a>{% endif %}{% endfor %}
     </div>
   {% endif %}
 </header>
@@ -28,3 +29,29 @@ layout: default
   <span class="endnote-mark" aria-hidden="true">∴</span>
   <p>Resolved for now doesn't mean settled forever. If I find a better way to see this, I'll come back and say so.</p>
 </div>
+
+{% assign related = site.questions | where: "category", page.category | where_exp: "q", "q.url != page.url" | sort: "date" | reverse %}
+{% if related.size > 0 %}
+<section class="related-block" aria-label="Related questions">
+  <p class="eyebrow">Same corner of physics</p>
+  <div class="question-grid related-grid">
+    {% for question in related limit: 2 %}
+      {% include question-card.html question=question %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% assign by_date = site.questions | sort: "date" %}
+{% assign prev_q = nil %}{% assign next_q = nil %}{% assign found = false %}
+{% for q in by_date %}
+  {% if found and next_q == nil %}{% assign next_q = q %}{% endif %}
+  {% if q.url == page.url %}{% assign found = true %}{% endif %}
+  {% unless found %}{% assign prev_q = q %}{% endunless %}
+{% endfor %}
+{% if prev_q or next_q %}
+<nav class="entry-nav" aria-label="More entries">
+  {% if prev_q %}<a class="entry-nav-link" href="{{ prev_q.url | relative_url }}"><span aria-hidden="true">←</span> Older: {{ prev_q.title | escape }}</a>{% endif %}
+  {% if next_q %}<a class="entry-nav-link entry-nav-next" href="{{ next_q.url | relative_url }}">Newer: {{ next_q.title | escape }} <span aria-hidden="true">→</span></a>{% endif %}
+</nav>
+{% endif %}
