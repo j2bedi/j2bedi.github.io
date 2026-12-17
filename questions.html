@@ -15,6 +15,12 @@ permalink: /questions/
     <span aria-hidden="true">⌕</span>
     <input id="question-search" type="search" placeholder="Search questions, topics, or keywords…" autocomplete="off">
   </label>
+  {% assign categories = site.questions | group_by: "category" | sort: "name" %}
+  {% if categories.size > 1 %}
+  <div class="filter-row topic-row" aria-label="Browse by topic">
+    {% for cat in categories %}<a class="filter-button topic-chip" href="{{ '/questions/' | relative_url }}?q={{ cat.name | url_encode }}">{{ cat.name | escape }} · {{ cat.items.size }}</a>{% endfor %}
+  </div>
+  {% endif %}
   <div class="filter-row" aria-label="Filter by status">
     <button class="filter-button is-active" type="button" data-status-filter="all">All</button>
     <button class="filter-button" type="button" data-status-filter="resolved">Resolved</button>

@@ -39,8 +39,18 @@
 
   const params = new URLSearchParams(window.location.search);
   const initialQuery = params.get('q');
-  if (initialQuery) {
-    searchInput.value = initialQuery;
-    updateCards();
+  const initialStatus = params.get('status');
+  if (initialQuery) searchInput.value = initialQuery;
+  if (initialStatus) {
+    const match = filterButtons.find((button) => button.dataset.statusFilter === initialStatus);
+    if (match) {
+      activeStatus = initialStatus;
+      filterButtons.forEach((item) => {
+        const selected = item === match;
+        item.classList.toggle('is-active', selected);
+        item.setAttribute('aria-pressed', String(selected));
+      });
+    }
   }
+  if (initialQuery || initialStatus) updateCards();
 })();

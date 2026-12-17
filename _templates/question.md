@@ -1,6 +1,7 @@
 ---
 title: "The question, phrased the way it actually bothered me"
 date: 2026-01-01
+# updated: 2026-01-02   # uncomment when revisiting an old entry
 category: "Optics"
 status: "open"
 summary: "One line for the card on the homepage. Leave it honest, not polished."
@@ -22,7 +23,15 @@ tags:
      doesn't apply — but try not to delete "Where it breaks".
   4. Math: inline is \\(F = ma\\) and display is \\[ ... \\] on its own lines.
      (In the Markdown source those are written with double backslashes.)
-  5. Preview locally (see README), then commit and push with GitHub Desktop.
+     For a numbered equation I can refer back to, use an equation
+     environment with a label, then \\eqref{label} in the text:
+       \\begin{equation} E = mc^2 \\label{eq:energy} \\end{equation}
+  5. Figures: put images in assets/img/<entry-name>/ and use
+       <figure><img src="/assets/img/<entry-name>/setup.png" alt="Describe it for screen readers"><figcaption>What the reader should notice.</figcaption></figure>
+  6. Callouts, sparingly:
+       <div class="callout callout--key"><p class="callout-title">Key idea</p><p>…</p></div>
+       <div class="callout callout--check"><p class="callout-title">Sanity check</p><p>…</p></div>
+  7. Preview locally (see README), then commit and push with GitHub Desktop.
 -->
 
 ## The question
