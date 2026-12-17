@@ -7,13 +7,23 @@ summary: "Understanding how surface tension destabilizes a cylindrical liquid co
 tags:
   - surface tension
   - capillary instability
-  - Rayleigh–Plateau
+  - Rayleigh Plateau
 ---
 
 ## The question
 
 What initially bothered me about this phenomenon?
-->
+
+This didnt deeply bother me (just a format test) however I think its cool! 
+I saw a video of drops on a thin (micron) polymer chain which intrigued me. 
+
+
+Newton's second law tells us that \\(F=ma\\), where
+mass is \\(m\\) and acceleration is \\(a\\).
+
+\\[
+\frac{d^2x}{dt^2} = -\omega^2 x
+\\]
 
 ## Physical setup
 
