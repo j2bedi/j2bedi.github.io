@@ -15,7 +15,7 @@
     // of the wrong look. Priority: ?preset= in the URL, then the saved choice,
     // then Default. The full preset logic lives in assets/js/presets.js.
     (function () {
-      var presets = ['default', 'lab-notebook', 'dark-bench', 'plain-print'];
+      var presets = ['default', 'lab-notebook', 'dark-bench', 'plain-print', 'card-board'];
       var choice = null;
       try {
         choice = new URLSearchParams(window.location.search).get('preset');
@@ -58,6 +58,7 @@
         <button type="button" class="preset-button" data-preset-button="lab-notebook" aria-pressed="false">Lab notebook</button>
         <button type="button" class="preset-button" data-preset-button="dark-bench" aria-pressed="false">Dark bench</button>
         <button type="button" class="preset-button" data-preset-button="plain-print" aria-pressed="false">Plain print</button>
+        <button type="button" class="preset-button" data-preset-button="card-board" aria-pressed="false">Card board</button>
       </div>
     </div>
   </header>

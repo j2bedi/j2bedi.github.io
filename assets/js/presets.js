@@ -11,13 +11,14 @@
   // data-preset-button="<name>" in _layouts/default.html, and add an
   // html[data-preset="<name>"] block in style.css. That's it.
 
-  const PRESETS = ['default', 'lab-notebook', 'dark-bench', 'plain-print'];
+  const PRESETS = ['default', 'lab-notebook', 'dark-bench', 'plain-print', 'card-board'];
   const STORAGE_KEY = 'physics-notebook-preset';
   const THEME_COLORS = {
     'default': '#f6f5f1',
     'lab-notebook': '#fbf6e9',
     'dark-bench': '#10151c',
     'plain-print': '#ffffff',
+    'card-board': '#101114',
   };
 
   const buttons = Array.from(document.querySelectorAll('[data-preset-button]'));

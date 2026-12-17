@@ -51,6 +51,8 @@ touching its content:
 - **Lab notebook** — graph paper, pen-blue ink, red-pencil accents.
 - **Dark bench** — lights off, scope glow on.
 - **Plain print** — white page, serif, for reading or printing.
+- **Card board** — a dark topic board: sidebar navigation, masonry
+  cards tinted by status, pill labels.
 
 A preset is just a block of CSS variables in `assets/css/style.css`
 keyed off `html[data-preset="..."]`; `assets/js/presets.js` remembers
