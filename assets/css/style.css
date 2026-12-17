@@ -53,8 +53,8 @@ button, input { font: inherit; }
   margin-inline: auto;
 }
 .header-inner {
-  min-height: 76px; display: flex; align-items: center;
-  justify-content: space-between; gap: 24px;
+  min-height: 76px; display: flex; align-items: center; flex-wrap: wrap;
+  justify-content: space-between; gap: 10px 24px; padding-block: 10px;
 }
 .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
 .brand-mark {
@@ -243,4 +243,150 @@ h1, h2, h3, p { margin-top: 0; }
   .prose { font-size: 14px; }
   .prose h2 { font-size: 29px; }
   .footer-inner { align-items: flex-start; flex-direction: column; justify-content: center; gap: 3px; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Presentation presets                                                */
+/*                                                                     */
+/* A preset changes presentation only — the content is identical in    */
+/* every preset. "Default" is the original look (the :root variables   */
+/* above) and is never removed, so trying something new costs nothing: */
+/* switch back and the old site is exactly where you left it.          */
+/*                                                                     */
+/* To add a preset: copy one html[data-preset="..."] block below,      */
+/* change the variables (and any structural rules you like), then add  */
+/* a matching button in _layouts/default.html and the name to          */
+/* PRESETS in assets/js/presets.js.                                    */
+/* ------------------------------------------------------------------ */
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.preset-picker {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 5px;
+}
+.preset-label {
+  margin-right: 3px; color: var(--ink-faint); font-family: var(--mono);
+  font-size: 9px; letter-spacing: .12em; text-transform: uppercase;
+}
+.preset-button {
+  padding: 5px 9px; border: 1px solid var(--line); border-radius: 999px;
+  background: transparent; color: var(--ink-soft); cursor: pointer;
+  font-family: var(--mono); font-size: 9px; letter-spacing: .025em;
+  transition: border-color .2s ease, background .2s ease, color .2s ease;
+}
+.preset-button:hover { border-color: var(--accent); color: var(--ink); }
+.preset-button.is-active { border-color: var(--navy); background: var(--navy); color: #f8f5ed; }
+
+/* Lab notebook: graph paper, pen-blue ink, red-pencil accents. */
+html[data-preset="lab-notebook"] {
+  --paper: #fbf6e9;
+  --paper-deep: #f3ead3;
+  --ink: #26324a;
+  --ink-soft: #4c5a73;
+  --ink-faint: #7d8698;
+  --navy: #1d2c4e;
+  --navy-light: #2c4070;
+  --line: #d9d2ba;
+  --accent: #b4452f;
+  --accent-soft: #f6e3da;
+  --green: #3f7a4e;
+  --green-soft: #e4efdf;
+  --amber: #9a6a1f;
+  --amber-soft: #f5ead2;
+  --blue: #3d5a99;
+  --blue-soft: #e2e8f5;
+}
+html[data-preset="lab-notebook"] body {
+  background-image:
+    linear-gradient(rgba(61, 90, 153, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(61, 90, 153, .07) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+html[data-preset="lab-notebook"] .site-header { background: rgba(251, 246, 233, .94); }
+html[data-preset="lab-notebook"] .question-card {
+  border-style: dashed; background: rgba(255, 255, 255, .55);
+}
+html[data-preset="lab-notebook"] .prose blockquote { border-left-style: dashed; }
+html[data-preset="lab-notebook"] .site-footer { background: #f3ead3; }
+
+/* Dark bench: the room lights off, scope glow on. */
+html[data-preset="dark-bench"] {
+  --paper: #10151c;
+  --paper-deep: #1a212c;
+  --ink: #dbe4ea;
+  --ink-soft: #a7b4bf;
+  --ink-faint: #7e8d99;
+  --navy: #e8eef3;
+  --navy-light: #ffffff;
+  --line: #2a3441;
+  --accent: #8fd694;
+  --accent-soft: #1e2e22;
+  --green: #8fd694;
+  --green-soft: #1e2e22;
+  --amber: #e0b36a;
+  --amber-soft: #2e2718;
+  --blue: #8fb8dd;
+  --blue-soft: #1b2836;
+}
+html[data-preset="dark-bench"] ::selection { background: #2c4632; color: #eaffea; }
+html[data-preset="dark-bench"] .site-header { background: rgba(16, 21, 28, .94); }
+html[data-preset="dark-bench"] .brand-mark { background: #1e2e22; color: #8fd694; }
+html[data-preset="dark-bench"] .button-primary { background: #8fd694; color: #10151c; }
+html[data-preset="dark-bench"] .button-primary:hover { background: #a5e3ab; }
+html[data-preset="dark-bench"] .button-secondary { color: var(--ink); }
+html[data-preset="dark-bench"] .button-secondary:hover { background: var(--paper-deep); }
+html[data-preset="dark-bench"] .question-card { background: rgba(255, 255, 255, .03); }
+html[data-preset="dark-bench"] .question-card:hover { border-color: #3d5a44; background: rgba(255, 255, 255, .06); }
+html[data-preset="dark-bench"] .preset-button.is-active { border-color: var(--accent); background: var(--accent); color: #10151c; }
+html[data-preset="dark-bench"] .filter-button:hover,
+html[data-preset="dark-bench"] .filter-button.is-active { border-color: var(--accent); background: var(--accent); color: #10151c; }
+html[data-preset="dark-bench"] .prose { color: #c3ced7; }
+html[data-preset="dark-bench"] .prose a { color: #a5e3ab; }
+html[data-preset="dark-bench"] .prose a:hover { color: #d2ffd7; }
+html[data-preset="dark-bench"] .prose code { background: var(--paper-deep); color: #cfe3c8; }
+html[data-preset="dark-bench"] .prose pre { background: #141b24; }
+html[data-preset="dark-bench"] .status-revisited { color: #a5e3ab; }
+html[data-preset="dark-bench"] .search-box { background: rgba(255, 255, 255, .04); }
+html[data-preset="dark-bench"] .search-box input::placeholder { color: #6b7a86; }
+html[data-preset="dark-bench"] .empty-state { border-color: #2a3441; background: rgba(255, 255, 255, .02); }
+html[data-preset="dark-bench"] .site-footer { background: #0c1015; }
+
+/* Plain print: white page, serif text, nothing decorative. For reading
+   an entry start to finish, or printing it and annotating by hand. */
+html[data-preset="plain-print"] {
+  --paper: #ffffff;
+  --paper-deep: #f4f4f4;
+  --ink: #111111;
+  --ink-soft: #333333;
+  --ink-faint: #555555;
+  --navy: #111111;
+  --navy-light: #333333;
+  --line: #cccccc;
+  --accent: #111111;
+  --accent-soft: #f0f0f0;
+  --green: #1c5c2e;
+  --green-soft: #eef5ef;
+  --amber: #7a5200;
+  --amber-soft: #fbf4e2;
+  --blue: #1d4e79;
+  --blue-soft: #edf3f9;
+  --sans: "Newsreader", Georgia, serif;
+  --content: 760px;
+}
+html[data-preset="plain-print"] body { font-size: 17px; line-height: 1.75; }
+html[data-preset="plain-print"] .site-header { background: #ffffff; }
+html[data-preset="plain-print"] .brand-mark { background: #111111; color: #ffffff; }
+html[data-preset="plain-print"] .hero h1 { font-size: clamp(40px, 6vw, 58px); }
+html[data-preset="plain-print"] .hero h1 em { color: inherit; }
+html[data-preset="plain-print"] .hero-rule,
+html[data-preset="plain-print"] .closing-note .eyebrow { display: none; }
+html[data-preset="plain-print"] .question-card { border-radius: 0; background: #ffffff; }
+html[data-preset="plain-print"] .question-card:hover { transform: none; border-color: #111111; }
+html[data-preset="plain-print"] .prose { color: #111111; font-size: 16px; }
+html[data-preset="plain-print"] .prose a { color: #111111; text-decoration: underline; }
+html[data-preset="plain-print"] .site-footer { background: #ffffff; }
+
+@media print {
+  .site-header, .site-footer, .preset-picker, .archive-tools { display: none; }
+  body { background: #ffffff; }
 }

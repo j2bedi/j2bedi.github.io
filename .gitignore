@@ -1,0 +1,13 @@
+# Jekyll build output — regenerated from source, never edit by hand
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+
+# Bundler local installs
+vendor/bundle/
+.bundle/
+
+# Editors / OS
+.vscode/
+.DS_Store

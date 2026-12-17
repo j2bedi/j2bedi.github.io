@@ -1,11 +1,30 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-preset="default">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title and page.title != "Home" %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
   <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <meta property="og:title" content="{% if page.title and page.title != "Home" %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}">
+  <meta property="og:description" content="{{ page.description | default: site.description | escape }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta name="theme-color" content="#f6f5f1">
+  <script>
+    // Apply the chosen preset before the stylesheet paints, so there's no flash
+    // of the wrong look. Priority: ?preset= in the URL, then the saved choice,
+    // then Default. The full preset logic lives in assets/js/presets.js.
+    (function () {
+      var presets = ['default', 'lab-notebook', 'dark-bench', 'plain-print'];
+      var choice = null;
+      try {
+        choice = new URLSearchParams(window.location.search).get('preset');
+        if (presets.indexOf(choice) === -1) choice = localStorage.getItem('physics-notebook-preset');
+      } catch (e) { /* storage unavailable: fall through to Default */ }
+      if (presets.indexOf(choice) === -1) choice = 'default';
+      document.documentElement.dataset.preset = choice;
+    })();
+  </script>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <link rel="icon" href="{{ '/assets/mark.svg' | relative_url }}" type="image/svg+xml">
   <script>
@@ -19,6 +38,7 @@
     };
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script defer src="{{ '/assets/js/presets.js' | relative_url }}"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,6 +52,13 @@
         <a href="{{ '/questions/' | relative_url }}" {% if page.url contains '/questions' %}aria-current="page"{% endif %}>Questions</a>
         <a href="{{ '/about/' | relative_url }}" {% if page.url contains '/about' %}aria-current="page"{% endif %}>About</a>
       </nav>
+      <div class="preset-picker" role="group" aria-label="Presentation preset">
+        <span class="preset-label" aria-hidden="true">Preset</span>
+        <button type="button" class="preset-button" data-preset-button="default" aria-pressed="true">Default</button>
+        <button type="button" class="preset-button" data-preset-button="lab-notebook" aria-pressed="false">Lab notebook</button>
+        <button type="button" class="preset-button" data-preset-button="dark-bench" aria-pressed="false">Dark bench</button>
+        <button type="button" class="preset-button" data-preset-button="plain-print" aria-pressed="false">Plain print</button>
+      </div>
     </div>
   </header>
 
@@ -42,8 +69,8 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <a class="footer-brand" href="{{ '/' | relative_url }}">The Physics Notebook <span>∴</span></a>
-      <p>Questions, derivations, and things worth understanding.</p>
-      <span class="footer-small">A living notebook · <a href="https://github.com/j2bedi/j2bedi.github.io">View source on GitHub</a></span>
+      <p>Things that bothered me, written down properly.</p>
+      <span class="footer-small">By Jaskirat · <a href="https://github.com/j2bedi/j2bedi.github.io">Source on GitHub</a></span>
     </div>
   </footer>
 </body>
